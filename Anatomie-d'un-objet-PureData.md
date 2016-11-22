@@ -34,11 +34,6 @@ typedef struct t_pa_dummy
 
 ### fonction _main/setup_
 
-La fonction _setup/main_ n'est appelée qu'une seule fois par PureData.
-
-Elle sert à initialiser la `class` de l'objet par l'intermédiaire de la fonction `class_new`.
-
-exemple : 
 ```C
 extern void setup_pa0x2edummy(void)
 {
@@ -56,6 +51,19 @@ extern void setup_pa0x2edummy(void)
     pa_dummy_class = c;
 }
 ```
+
+La fonction _setup/main_ n'est appelée qu'une seule fois par PureData.
+
+> NB: La fonction _setup_ est la seule qui *doit* être précédée par le mot-clef `extern` pour pouvoir être appelée de l'extérieur, les autres fonctions peuvent être précédées du mot-clef `static` pour indiquer qu'elles sont uniquement locales au fichier.
+
+
+> NB: Comme vous pouvez le voire dans l'exemple plus haut, la fonction setup a une syntaxe précise, elle doit porter le prefixe _setup__ suivi du nom de l'objet (ici pa.dummy) (le caractère *.* doit être écrit en hexadecimal (*0x2e*) et le caractère *~* doit être écrit en toute lettre)
+
+Cette fonction sert à initialiser la `class` de l'objet par l'intermédiaire de la fonction `class_new` qui prend comme paramètres : 
+ - le nom de l'objet (tel qu'il doit être tapé dans Pd) sous la forme d'un `t_symbol` ex: `gensym(pa.dummy)`.
+ - l'adresse de la fonction a appeler lors de la création d'une instance de la classe (voire fonction _new_)
+ - l'adresse de la fonction a appeler lors de la destruction d'une instance de la classe (voire fonction _free_)
+
 
 ### fonction _new_
 

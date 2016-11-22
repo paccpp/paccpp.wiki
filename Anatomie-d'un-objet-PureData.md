@@ -1,12 +1,10 @@
-# Anatomie d'un objet PureData
-
 ## inclusion de headers
-Le code source d'un objet PureData commence par inclure les *header* dont on a besoin dans le programme : 
+Le code source d'un objet PureData commence par inclure les **header** dont on a besoin dans le programme : 
 ```C
 #include <m_pd.h> // puredata header
 ```
 
-on peut aussi inclure d'autres *header* si nécéssaire :
+on peut aussi inclure d'autres **header** si nécéssaire :
 ```C
 #include <math.h> // cos...
 ```
@@ -32,7 +30,7 @@ typedef struct t_pa_dummy
 
 ## Cycle de vie d'un external
 
-### fonction _main/setup_
+### fonction `main/setup`
 
 ```C
 extern void setup_pa0x2edummy(void)
@@ -52,12 +50,12 @@ extern void setup_pa0x2edummy(void)
 }
 ```
 
-La fonction _setup/main_ n'est appelée qu'une seule fois par PureData.
+La fonction `setup/main` n'est appelée qu'une seule fois par PureData.
 
-> NB: La fonction _setup_ est la seule qui *doit* être précédée par le mot-clef `extern` pour pouvoir être appelée de l'extérieur, les autres fonctions peuvent être précédées du mot-clef `static` pour indiquer qu'elles sont uniquement locales au fichier.
+> NB: La fonction _setup_ est la seule qui **doit** être précédée par le mot-clef `extern` pour pouvoir être appelée de l'extérieur, les autres fonctions peuvent être précédées du mot-clef `static` pour indiquer qu'elles sont uniquement locales au fichier.
 
 
-> NB: Comme vous pouvez le voire dans l'exemple plus haut, la fonction setup a une syntaxe précise, elle doit porter le prefixe _setup__ suivi du nom de l'objet (ici pa.dummy) (le caractère *.* doit être écrit en hexadecimal (*0x2e*) et le caractère *~* doit être écrit en toutes lettres)
+> NB: Comme vous pouvez le voire dans l'exemple plus haut, la fonction setup a une syntaxe précise, elle doit porter le prefixe _setup__ suivi du nom de l'objet (ici pa.dummy) (le caractère **.** doit être écrit en hexadecimal (**0x2e**) et le caractère **~** doit être écrit en toutes lettres)
 
 Cette fonction sert à initialiser la `class` de l'objet par l'intermédiaire de la fonction `class_new` qui prend comme paramètres : 
  - le nom de l'objet (tel qu'il doit être tapé dans Pd) sous la forme d'un `t_symbol` ex: `gensym("pa.dummy")`.
@@ -71,10 +69,11 @@ Cette fonction sert à initialiser la `class` de l'objet par l'intermédiaire de
    - `A_DEFFLOAT` : signifie que l'objet attend un nombre flottant comme premier argument mais que cet argument est optionnel.
    - `A_SYMBOL` : signifie que l'objet attend un symbol comme premier argument.
    - `A_DEFSYM` : signifie que l'objet attend un symbol comme premier argument, mais que cet argument est optionnel.
- - toujours inclure `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
+ - toujours passer `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
 
 La fonction `class_new` retourne un pointeur sur `t_class` qu'on stocke ensuite globalement.
 
+---
 la fonction _setup_ est aussi l'endroit où indiquer à Pd les methodes supportées par l'objet par l'intermédiaire de la fonction `class_addmethod`. Cette fonction prend comme paramètres:
  - le pointeur sur la `t_class`nouvellement allouée.
  - l'adresse d'une fonction à appeler pour ce type de message.
@@ -85,15 +84,38 @@ la fonction _setup_ est aussi l'endroit où indiquer à Pd les methodes support�
    - `A_DEFFLOAT` : un nombre flottant optionnel.
    - `A_SYMBOL` : un symbol.
    - `A_DEFSYM` : un symbol optionnel.
- - toujours inclure `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
+ - toujours passer `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
 
-### fonction _new_
+### fonction `new`
 
-### fonction _free_
+La fonction `new` est appelée à la création de chaque instance de classe, elle peut servir à :
+- allouer de la mémoire pour l’objet (qui devra être libérée dans la fonction `free`).
+- récupérer les arguments passés à l’objet.
+- initialiser les variables par défaut de la structure de l'objet
+- créer les inlets/outlets
+- ...
+
+### fonction `free`
+
+La fonction `free` est appelée lors de la destruction de l’objet, elle sert a libérer la mémoire dynamiquement allouée par un objet, ex:
+- les inlets/outlets
+ - `inlet_free(t_inlet *)`
+ - `outlet_free(t_outlet *)`
+- des tableaux alloués dynamiquement (comme dans le cas du [[pa.delay2~](https://github.com/paccpp/PdObjects/blob/master/source/projects/pa.delay2_tilde/pa.delay2_tilde.c#L153-L157)]).
+
+> NB: On peut très bien ne rien avoir à faire dans cette fonction selon le type d’objet créé.
 
 ## DSP
 
 
-### fonction _dsp_prepare_
+### fonction `dsp_prepare`
 
-### fonction _dsp_perform_
+La fonction `DSP`, que l’on peut aussi nommer `prepare`, est appelée à chaque fois que le DSP démarre, elle sert donc à préparer le traitement qui qui va s’opérer dans la méthode `process/perform`. Son rôle est donc :
+- d’initialiser/réinitialiser la mémoire dont on pourrait avoir besoin lors du traitement.
+- indiquer la fonction à appeler en la passant comme paramètre à la fonction `dsp_add` 
+- passer des variables (sous forme de pointeurs) qui pourront être récupérés à l'intérieur de la méthode `perform`.
+
+### fonction `dsp_perform`
+
+La fonction `perform`` est la fonction appelée à chaque **tick** DSP.
+Par exemple, avec une taille de **IO vector size** de 512 samples - samples que Pd reçois de la carte son, traite, puis renvoie à la carte son - et une **block size** de 64 samples, la fonction perform de chaque objets sera appelée 8x pour chaque **IO vector size**.

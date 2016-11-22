@@ -120,14 +120,19 @@ La fonction `DSP`, que l’on peut aussi nommer `prepare`, est appelée à chaqu
 - passer des variables (sous forme de pointeurs) qui pourront être récupérés à l'intérieur de la méthode `perform`.
 
 ```C
-static void pa_osc1_tilde_dsp(t_pa_osc1_tilde *x, t_signal **sp)
+static void pa_starter_tilde_dsp_prepare(t_pa_starter_tilde *x, t_signal **sp)
 {
+    // un changement de sampling rate provoquera l'arrêt et la reprise du DSP,
+    // si notre traitement dépend du sampling rate, c'est par exemple ici qu'il est sûr de le récupérer.
     x->m_sr = sys_getsr();
 
-    dsp_add(pa_osc1_tilde_perform, 4,
-            x,
+    // - le premier argument est l'adresse de la méthode à appeler à chaque tick DSP
+    // - le suivant est le nombre de paramètre qui suivent (ici on en a 5)
+    dsp_add(pa_starter_tilde_perform, 5,
+            x,              // le pointeur sur la structure de l'objet pour y avoir accès dans la fonction perform
             sp[0]->s_vec,   // inlet 0
-            sp[1]->s_vec,   // outlet 0
+            sp[1]->s_vec,   // inlet 1
+            sp[2]->s_vec,   // outlet 0
             sp[0]->s_n);    // vectorsize
 }
 ```

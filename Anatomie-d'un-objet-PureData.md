@@ -10,3 +10,60 @@ on peut aussi inclure d'autres *header* si nécéssaire :
 ```C
 #include <math.h> // cos...
 ```
+
+## Données membres d'un objet
+
+Les données membres d'une instance d'objet sont stockées dans une `struct`.
+
+Exemple de structure d'objet : 
+
+```C
+typedef struct t_pa_dummy
+{
+    // pd object - Attention doit toujours se trouver en première place dans la structure
+    t_object    m_obj;
+    
+    int         m_variable;
+    t_outlet*   m_out_bang;  // pointeur sur t_outlet
+    t_outlet*   m_out_float;
+    t_outlet*   m_out_sym;
+} t_pa_dummy;
+```
+
+## Cycle de vie d'un external
+
+### fonction _main/setup_
+
+La fonction _setup/main_ n'est appelée qu'une seule fois par PureData.
+
+Elle sert à initialiser la `class` de l'objet par l'intermédiaire de la fonction `class_new`.
+
+exemple : 
+```C
+extern void setup_pa0x2edummy(void)
+{
+    t_class* c = class_new(gensym("pa.dummy"),
+                           (t_newmethod)pa_dummy_new, (t_method)pa_dummy_free,
+                           sizeof(t_pa_dummy), CLASS_DEFAULT, A_GIMME, 0);
+    if(c)
+    {
+        class_addmethod(c, (t_method)pa_dummy_bang,     gensym("bang"),     0);
+        class_addmethod(c, (t_method)pa_dummy_float,    gensym("float"),    A_FLOAT, 0);
+        class_addmethod(c, (t_method)pa_dummy_list,     gensym("list"),     A_GIMME, 0);
+        class_addmethod(c, (t_method)pa_dummy_anything, gensym("anything"), A_GIMME, 0);
+    }
+    
+    pa_dummy_class = c;
+}
+```
+
+### fonction _new_
+
+### fonction _free_
+
+## DSP
+
+
+### fonction _dsp_prepare_
+
+### fonction _dsp_perform_

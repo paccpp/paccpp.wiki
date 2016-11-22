@@ -57,12 +57,21 @@ La fonction _setup/main_ n'est appelée qu'une seule fois par PureData.
 > NB: La fonction _setup_ est la seule qui *doit* être précédée par le mot-clef `extern` pour pouvoir être appelée de l'extérieur, les autres fonctions peuvent être précédées du mot-clef `static` pour indiquer qu'elles sont uniquement locales au fichier.
 
 
-> NB: Comme vous pouvez le voire dans l'exemple plus haut, la fonction setup a une syntaxe précise, elle doit porter le prefixe _setup__ suivi du nom de l'objet (ici pa.dummy) (le caractère *.* doit être écrit en hexadecimal (*0x2e*) et le caractère *~* doit être écrit en toute lettre)
+> NB: Comme vous pouvez le voire dans l'exemple plus haut, la fonction setup a une syntaxe précise, elle doit porter le prefixe _setup__ suivi du nom de l'objet (ici pa.dummy) (le caractère *.* doit être écrit en hexadecimal (*0x2e*) et le caractère *~* doit être écrit en toutes lettres)
 
 Cette fonction sert à initialiser la `class` de l'objet par l'intermédiaire de la fonction `class_new` qui prend comme paramètres : 
  - le nom de l'objet (tel qu'il doit être tapé dans Pd) sous la forme d'un `t_symbol` ex: `gensym(pa.dummy)`.
- - l'adresse de la fonction a appeler lors de la création d'une instance de la classe (voire fonction _new_)
- - l'adresse de la fonction a appeler lors de la destruction d'une instance de la classe (voire fonction _free_)
+ - l'adresse de la fonction à appeler lors de la création d'une instance de la classe (voire fonction _new_)
+ - l'adresse de la fonction à appeler lors de la destruction d'une instance de la classe (voire fonction _free_)
+ - la taille en byte de la structure de l'objet que l'on obtient grâce à l'operateur `sizeof`.
+ - le type d'objet à créer (en général `CLASS_DEFAULT`).
+ - un ou plusieurs types d'arguments que l'utilisateur devra taper à la suite du nom de l'objet lors de son instanciation dans un patch.
+   - `A_GIMME` : signifie un liste variable d'argument non typés.
+   - `A_FLOAT` : signifie que l'objet attend un nombre flottant comme premier argument.
+   - `A_DEFFLOAT` : signifie que l'objet attend un nombre flottant comme premier argument mais que cet argument est optionnel.
+   - `A_SYMBOL` : signifie que l'objet attend un symbol comme premier argument.
+   - `A_DEFSYM` : signifie que l'objet attend un symbol comme premier argument, mais que cet argument est optionnel.
+ - toujours inclure `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre.
 
 
 ### fonction _new_

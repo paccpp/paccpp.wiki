@@ -60,7 +60,7 @@ La fonction _setup/main_ n'est appelée qu'une seule fois par PureData.
 > NB: Comme vous pouvez le voire dans l'exemple plus haut, la fonction setup a une syntaxe précise, elle doit porter le prefixe _setup__ suivi du nom de l'objet (ici pa.dummy) (le caractère *.* doit être écrit en hexadecimal (*0x2e*) et le caractère *~* doit être écrit en toutes lettres)
 
 Cette fonction sert à initialiser la `class` de l'objet par l'intermédiaire de la fonction `class_new` qui prend comme paramètres : 
- - le nom de l'objet (tel qu'il doit être tapé dans Pd) sous la forme d'un `t_symbol` ex: `gensym(pa.dummy)`.
+ - le nom de l'objet (tel qu'il doit être tapé dans Pd) sous la forme d'un `t_symbol` ex: `gensym("pa.dummy")`.
  - l'adresse de la fonction à appeler lors de la création d'une instance de la classe (voire fonction _new_)
  - l'adresse de la fonction à appeler lors de la destruction d'une instance de la classe (voire fonction _free_)
  - la taille en byte de la structure de l'objet que l'on obtient grâce à l'operateur `sizeof`.
@@ -71,8 +71,21 @@ Cette fonction sert à initialiser la `class` de l'objet par l'intermédiaire de
    - `A_DEFFLOAT` : signifie que l'objet attend un nombre flottant comme premier argument mais que cet argument est optionnel.
    - `A_SYMBOL` : signifie que l'objet attend un symbol comme premier argument.
    - `A_DEFSYM` : signifie que l'objet attend un symbol comme premier argument, mais que cet argument est optionnel.
- - toujours inclure `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre.
+ - toujours inclure `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
 
+La fonction `class_new` retourne un pointeur sur `t_class` qu'on stocke ensuite globalement.
+
+la fonction _setup_ est aussi l'endroit où indiquer à Pd les methodes supportées par l'objet par l'intermédiaire de la fonction `class_addmethod`. Cette fonction prend comme paramètres:
+ - le pointeur sur la `t_class`nouvellement allouée.
+ - l'adresse d'une fonction à appeler pour ce type de message.
+ - le type de message sous la forme d'un `t_symbol` ex: `gensym("float")`.
+ - un ou plusieurs types d'arguments que l'utilisateur devra taper à la suite du message envoyé à l'objet.
+   - `A_GIMME` : une liste variable d'`atom`.
+   - `A_FLOAT` : un nombre flottant.
+   - `A_DEFFLOAT` : un nombre flottant optionnel.
+   - `A_SYMBOL` : un symbol.
+   - `A_DEFSYM` : un symbol optionnel.
+ - toujours inclure `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
 
 ### fonction _new_
 

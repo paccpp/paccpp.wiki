@@ -107,6 +107,10 @@ La fonction `free` est appelée lors de la destruction de l’objet, elle sert a
 
 ## DSP
 
+Pour indiquer à Pd que l'objet développé traite du signal, il faut ajouter la méthode `dsp`:
+```C
+class_addmethod(c, (t_method)pa_osc_tilde_dsp_prepare, gensym("dsp"), A_CANT);
+```
 
 ### fonction `dsp_prepare`
 
@@ -115,6 +119,18 @@ La fonction `DSP`, que l’on peut aussi nommer `prepare`, est appelée à chaqu
 - indiquer la fonction à appeler en la passant comme paramètre à la fonction `dsp_add` 
 - passer des variables (sous forme de pointeurs) qui pourront être récupérés à l'intérieur de la méthode `perform`.
 
+```C
+static void pa_osc1_tilde_dsp(t_pa_osc1_tilde *x, t_signal **sp)
+{
+    x->m_sr = sys_getsr();
+
+    dsp_add(pa_osc1_tilde_perform, 4,
+            x,
+            sp[0]->s_vec,   // inlet 0
+            sp[1]->s_vec,   // outlet 0
+            sp[0]->s_n);    // vectorsize
+}
+```
 ### fonction `dsp_perform`
 
 La fonction `perform`` est la fonction appelée à chaque **tick** DSP.

@@ -95,6 +95,16 @@ La fonction `new` est appelée à la création de chaque instance de classe, ell
 - créer les inlets/outlets
 - ...
 
+La **signature** de la fonction `new` d'un objet dépend du type d'argument que l'on a spécifié à la fonction `class_new` dans la fonction `setup`:
+
+|           Type          |   Signature de la fonction `new`    |
+|-------------------------|-------------------------------------|
+|`A_GIMME`                | `static void* my_obj_new(t_my_object* x, t_symbol* name, int ac, t_atom* av)`|
+|`A_FLOAT` / `A_DEFFLOAT` | `static void* my_obj_new(t_my_object* x, t_symbol* name, float arg1)`|
+|`A_SYMBOL` / `A_DEFSYM`  | `static void* my_obj_new(t_my_object* x, t_symbol* name, t_symbol* arg1)`|
+|`A_SYMBOL, A_FLOAT`      | `static void* my_obj_new(t_my_object* x, t_symbol* name, t_symbol* arg1, float arg2)`|
+|...                      | ....                                |
+
 ## Création d'inlet/outlet
 
 La création d'inlet/outlet se fait au sein de la fonction `new`.
@@ -113,6 +123,32 @@ x->m_out_sym    = outlet_new((t_object*)x, NULL);            // outlet qui enver
 ```
 
 > Les inlets et outlets crées doivent être libérés dans la fonction `free` de l'objet.
+
+## Récupération des arguments passés à un objet
+
+La récupération des arguments passés à un objet se fait au sein de la fonction `new`.
+
+Pour récupérer les arguments de type `A_GIMME` il faut itérer sur tous les arguments : 
+```C
+static void* my_obj_new(t_my_object* x, t_symbol* name, int ac, t_atom* av)
+{
+    post("number of arguments = %i", ac);
+    
+    for(int i=0; i < ac; i++)
+    {
+        if(av[i].a_type == A_FLOAT)
+        {
+            float flottant = argv[i].a_w.w_float;
+            post("arg %i (float) = %f", i, flottant);
+        }
+        else if(av[i].a_type == A_SYMBOL)
+        {
+            t_symbol* s = av[i].a_w.w_symbol;
+            post("arg %i (symbol) = %s", i, s->s_name);
+        }
+    }
+}
+```
 
 ## fonction `free`
 

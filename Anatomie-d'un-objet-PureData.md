@@ -131,6 +131,16 @@ Pour indiquer à Pd que l'objet développé traite du signal, il faut ajouter la
 class_addmethod(c, (t_method)pa_osc_tilde_dsp_prepare, gensym("dsp"), A_CANT);
 ```
 
+Création d'inlet signal:
+```C
+    x->m_in2 = signalinlet_new((t_object *)x, 0);
+```
+Création d'outlet signal:
+```C
+    x->m_out_1 = outlet_new((t_object *)x, &s_signal);
+    x->m_out_2 = outlet_new((t_object *)x, &s_signal);
+```
+
 ## fonction `dsp_prepare`
 
 La fonction `dsp`, que l’on peut aussi nommer `prepare`, est appelée à chaque fois que le DSP démarre, elle sert donc à préparer le traitement qui qui va s’opérer dans la méthode `process/perform`. Son rôle est donc :

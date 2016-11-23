@@ -28,9 +28,7 @@ typedef struct t_pa_dummy
 } t_pa_dummy;
 ```
 
-## Cycle de vie d'un external
-
-### fonction `main/setup`
+## fonction `main/setup`
 
 ```C
 extern void setup_pa0x2edummy(void)
@@ -86,7 +84,7 @@ la fonction _setup_ est aussi l'endroit où indiquer à Pd les methodes support�
    - `A_DEFSYM` : un symbol optionnel.
  - toujours passer `0` comme dernier paramètre à la fonction pour indiquer à Pd que c'est le dernier paramètre de cette fonction.
 
-### fonction `new`
+## fonction `new`
 
 La fonction `new` est appelée à la création de chaque instance de classe, elle peut servir à :
 - allouer de la mémoire pour l’objet (qui devra être libérée dans la fonction `free`).
@@ -95,7 +93,7 @@ La fonction `new` est appelée à la création de chaque instance de classe, ell
 - créer les inlets/outlets
 - ...
 
-### fonction `free`
+## fonction `free`
 
 La fonction `free` est appelée lors de la destruction de l’objet, elle sert a libérer la mémoire dynamiquement allouée par un objet, ex:
 - les inlets/outlets
@@ -112,7 +110,7 @@ Pour indiquer à Pd que l'objet développé traite du signal, il faut ajouter la
 class_addmethod(c, (t_method)pa_osc_tilde_dsp_prepare, gensym("dsp"), A_CANT);
 ```
 
-### fonction `dsp_prepare`
+## fonction `dsp_prepare`
 
 La fonction `dsp`, que l’on peut aussi nommer `prepare`, est appelée à chaque fois que le DSP démarre, elle sert donc à préparer le traitement qui qui va s’opérer dans la méthode `process/perform`. Son rôle est donc :
 - d’initialiser/réinitialiser la mémoire dont on pourrait avoir besoin lors du traitement.
@@ -136,7 +134,7 @@ static void pa_starter_tilde_dsp_prepare(t_pa_starter_tilde* x, t_signal **sp)
             sp[0]->s_n);    // vectorsize
 }
 ```
-### fonction `dsp_perform`
+## fonction `dsp_perform`
 
 La fonction `perform`` est la fonction appelée à chaque **tick** DSP.
 Par exemple, avec une taille de **IO vector size** de 512 samples - samples que Pd reçois de la carte son, traite, puis renvoie à la carte son - et une **block size** de 64 samples, la fonction perform de chaque objets sera appelée 8x pour chaque **IO vector size**.

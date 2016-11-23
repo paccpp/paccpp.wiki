@@ -103,13 +103,13 @@ La création d'inlet/outlet se fait au sein de la fonction `new`.
 
 Création d'inlet:
 ```C
-    x->m_in2 = inlet_new((t_object*)x, &x->m_obj.ob_pd, 0, 0);   // inlet générique de type control
+x->m_in2 = inlet_new((t_object*)x, &x->m_obj.ob_pd, 0, 0);   // inlet générique de type control
 ```
 Création d'outlet:
 ```C
-    x->m_out_bang   = outlet_new((t_object*)x, gensym("bang"));  // outlet qui enverra des msg de type "bang"
-    x->m_out_float  = outlet_new((t_object*)x, gensym("float")); // outlet qui enverra des msg de type "float"
-    x->m_out_sym    = outlet_new((t_object*)x, NULL);            // outlet qui enverra n'importe quel type de msg
+x->m_out_bang   = outlet_new((t_object*)x, gensym("bang"));  // outlet qui enverra des msg de type "bang"
+x->m_out_float  = outlet_new((t_object*)x, gensym("float")); // outlet qui enverra des msg de type "float"
+x->m_out_sym    = outlet_new((t_object*)x, NULL);            // outlet qui enverra n'importe quel type de msg
 ```
 
 > Les inlets et outlets crées doivent être libérés dans la fonction `free` de l'objet.
@@ -131,14 +131,14 @@ Pour indiquer à Pd que l'objet développé traite du signal, il faut ajouter la
 class_addmethod(c, (t_method)pa_osc_tilde_dsp_prepare, gensym("dsp"), A_CANT);
 ```
 
-Création d'inlet signal:
+Création d'un nouvel inlet signal:
 ```C
-    x->m_in2 = signalinlet_new((t_object *)x, 0);
+x->m_in2 = signalinlet_new((t_object *)x, 0);
 ```
 Création d'outlet signal:
 ```C
-    x->m_out_1 = outlet_new((t_object *)x, &s_signal);
-    x->m_out_2 = outlet_new((t_object *)x, &s_signal);
+x->m_out_1 = outlet_new((t_object *)x, &s_signal);
+x->m_out_2 = outlet_new((t_object *)x, &s_signal);
 ```
 
 ## fonction `dsp_prepare`

@@ -132,6 +132,8 @@ Pour récupérer les arguments de type `A_GIMME` il faut itérer sur tous les ar
 ```C
 static void* my_obj_new(t_my_object* x, t_symbol* name, int ac, t_atom* av)
 {
+    // ...
+
     post("number of arguments = %i", ac);
     
     for(int i=0; i < ac; i++)
@@ -147,6 +149,8 @@ static void* my_obj_new(t_my_object* x, t_symbol* name, int ac, t_atom* av)
             post("arg %i (symbol) = %s", i, s->s_name);
         }
     }
+
+    // ...
 }
 ```
 

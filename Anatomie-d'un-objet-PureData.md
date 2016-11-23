@@ -28,6 +28,8 @@ typedef struct t_pa_dummy
 } t_pa_dummy;
 ```
 
+> Les variables contenues dans la structure d'un objet ont une durée de vie égale à celle de l'objet.
+
 ## fonction `main/setup`
 
 ```C

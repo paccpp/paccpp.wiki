@@ -107,20 +107,20 @@ La fonction `free` est appelée lors de la destruction de l’objet, elle sert a
 
 ## DSP
 
-Pour indiquer à Pd que l'objet développé traite du signal, il faut ajouter la méthode `dsp`:
+Pour indiquer à Pd que l'objet développé traite du signal, il faut ajouter la méthode `dsp` dans la fonction `setup`:
 ```C
 class_addmethod(c, (t_method)pa_osc_tilde_dsp_prepare, gensym("dsp"), A_CANT);
 ```
 
 ### fonction `dsp_prepare`
 
-La fonction `DSP`, que l’on peut aussi nommer `prepare`, est appelée à chaque fois que le DSP démarre, elle sert donc à préparer le traitement qui qui va s’opérer dans la méthode `process/perform`. Son rôle est donc :
+La fonction `dsp`, que l’on peut aussi nommer `prepare`, est appelée à chaque fois que le DSP démarre, elle sert donc à préparer le traitement qui qui va s’opérer dans la méthode `process/perform`. Son rôle est donc :
 - d’initialiser/réinitialiser la mémoire dont on pourrait avoir besoin lors du traitement.
 - indiquer la fonction à appeler en la passant comme paramètre à la fonction `dsp_add` 
 - passer des variables (sous forme de pointeurs) qui pourront être récupérés à l'intérieur de la méthode `perform`.
 
 ```C
-static void pa_starter_tilde_dsp_prepare(t_pa_starter_tilde *x, t_signal **sp)
+static void pa_starter_tilde_dsp_prepare(t_pa_starter_tilde* x, t_signal **sp)
 {
     // un changement de sampling rate provoquera l'arrêt et la reprise du DSP,
     // si notre traitement dépend du sampling rate, c'est par exemple ici qu'il est sûr de le récupérer.
@@ -140,3 +140,27 @@ static void pa_starter_tilde_dsp_prepare(t_pa_starter_tilde *x, t_signal **sp)
 
 La fonction `perform`` est la fonction appelée à chaque **tick** DSP.
 Par exemple, avec une taille de **IO vector size** de 512 samples - samples que Pd reçois de la carte son, traite, puis renvoie à la carte son - et une **block size** de 64 samples, la fonction perform de chaque objets sera appelée 8x pour chaque **IO vector size**.
+
+```C
+static t_int *pa_starter_tilde_perform(t_int* w)
+{
+    // on récupère les paramètres que l'on a passé à la fonction dsp_add dans la fonction dsp_prepare
+    t_pa_starter_tilde* x = (t_pa_starter_tilde*)(w[1]); // on récupère le pointeur sur la struct de l'objet
+    t_sample* in1 = (t_sample *)(w[2]);     // inlet 0
+    t_sample* in2 = (t_sample *)(w[3]);     // inlet 1
+    t_sample* out1 = (t_sample *)(w[4]);    // outlet 0
+    int vectorsize = (int)(w[5]);           // vector size
+
+    // on crée une boucle pour itérer sur tous les samples :
+    while(vectorsize--)
+    {
+        // on déréférence les pointeurs pour accéder aux valeurs (samples)
+        // puis on incrémente tous les pointeurs,
+        // pour qu'ils pointent sur l'adresse suivante à la prochaine itération:
+
+        *out1++ = *in1++ + *in2++;
+    }
+
+    return (w+6); // on retourne le pointeur qui suit celui correspondant au dernier paramètre
+}
+```

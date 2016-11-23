@@ -142,7 +142,7 @@ La fonction `perform`` est la fonction appelée à chaque **tick** DSP.
 Par exemple, avec une taille de **IO vector size** de 512 samples - samples que Pd reçois de la carte son, traite, puis renvoie à la carte son - et une **block size** de 64 samples, la fonction perform de chaque objets sera appelée 8x pour chaque **IO vector size**.
 
 ```C
-static t_int *pa_starter_tilde_perform(t_int* w)
+static t_int* pa_starter_tilde_perform(t_int* w)
 {
     // on récupère les paramètres que l'on a passé à la fonction dsp_add dans la fonction dsp_prepare
     t_pa_starter_tilde* x = (t_pa_starter_tilde*)(w[1]); // on récupère le pointeur sur la struct de l'objet
@@ -161,6 +161,6 @@ static t_int *pa_starter_tilde_perform(t_int* w)
         *out1++ = *in1++ + *in2++;
     }
 
-    return (w+6); // on retourne le pointeur qui suit celui correspondant au dernier paramètre
+    return (w+6); // on retourne le pointeur qui suit celui correspondant au dernier paramètre.
 }
 ```

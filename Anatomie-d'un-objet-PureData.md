@@ -95,6 +95,25 @@ La fonction `new` est appelée à la création de chaque instance de classe, ell
 - créer les inlets/outlets
 - ...
 
+## Création d'inlet/outlet
+
+La création d'inlet/outlet se fait au sein de la fonction `new`.
+
+> Par defaut, un objet Pd a 1 inlet et 0 d'outlet.
+
+Création d'inlet:
+```C
+    x->m_in2 = inlet_new((t_object*)x, &x->m_obj.ob_pd, 0, 0);   // inlet générique de type control
+```
+Création d'outlet:
+```C
+    x->m_out_bang   = outlet_new((t_object*)x, gensym("bang"));  // outlet qui enverra des msg de type "bang"
+    x->m_out_float  = outlet_new((t_object*)x, gensym("float")); // outlet qui enverra des msg de type "float"
+    x->m_out_sym    = outlet_new((t_object*)x, NULL);            // outlet qui enverra n'importe quel type de msg
+```
+
+> Les inlets et outlets crées doivent être libérés dans la fonction `free` de l'objet.
+
 ## fonction `free`
 
 La fonction `free` est appelée lors de la destruction de l’objet, elle sert a libérer la mémoire dynamiquement allouée par un objet, ex:

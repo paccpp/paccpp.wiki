@@ -208,7 +208,7 @@ static void pa_starter_tilde_dsp_prepare(t_pa_starter_tilde* x, t_signal **sp)
 ## fonction `dsp_perform`
 
 La fonction `perform`` est la fonction appelée à chaque **tick** DSP.
-Par exemple, avec une taille de **IO vector size** de 512 samples - samples que Pd reçois de la carte son, traite, puis renvoie à la carte son - et une **block size** de 64 samples, la fonction perform de chaque objets sera appelée 8x pour chaque **IO vector size**.
+Par exemple, avec une taille de **IO vector size** de 512 samples - samples que Pd reçoit de la carte son, traite, puis renvoie à la carte son - et une **block size** de 64 samples, la fonction perform de chaque objets sera appelée 8x pour chaque **IO vector size**.
 
 ```C
 static t_int* pa_starter_tilde_perform(t_int* w)

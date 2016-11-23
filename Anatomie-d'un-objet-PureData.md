@@ -140,7 +140,7 @@ static void* my_obj_new(t_my_object* x, t_symbol* name, int ac, t_atom* av)
     {
         if(av[i].a_type == A_FLOAT)
         {
-            float flottant = argv[i].a_w.w_float;
+            float flottant = av[i].a_w.w_float;
             post("arg %i (float) = %f", i, flottant);
         }
         else if(av[i].a_type == A_SYMBOL)

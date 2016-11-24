@@ -1,1 +1,2 @@
-[Anatomie d'un objet PureData](https://github.com/paccpp/paccpp/wiki/Anatomie-d'un-objet-PureData)
+- [Anatomie d'un objet PureData](https://github.com/paccpp/paccpp/wiki/Anatomie-d'un-objet-PureData)
+- [Anatomie d'un objet Max](https://github.com/paccpp/paccpp/wiki/Anatomie-d'un-objet-Max)

@@ -188,7 +188,7 @@ Pour indiquer à Max que l'objet développé traite du signal, il faut ajouter l
 class_addmethod(the_object_class_ptr, (method)my_object_tilde_dsp_prepare,   "dsp64",    A_CANT,		0);
 ```
 
-Création d'un nouvel inlet signal:
+Création d'inlets signal:
 ```C
 dsp_setup((t_pxobject*)x, 2); // crée 2 inlets signal
 ```

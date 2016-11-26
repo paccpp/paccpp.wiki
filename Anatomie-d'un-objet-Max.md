@@ -190,12 +190,11 @@ class_addmethod(the_object_class_ptr, (method)my_object_tilde_dsp_prepare,   "ds
 
 Création d'un nouvel inlet signal:
 ```C
-x->m_in2 = signalinlet_new((t_object *)x, 0);
+dsp_setup((t_pxobject*)x, 2); // crée 2 inlets signal
 ```
 Création d'outlet signal:
 ```C
-x->m_out_1 = outlet_new((t_object *)x, &s_signal);
-x->m_out_2 = outlet_new((t_object *)x, &s_signal);
+outlet_new(x, "signal");      // crée un outlet signal
 ```
 
 ## fonction `dsp_prepare`

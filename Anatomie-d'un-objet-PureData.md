@@ -100,9 +100,9 @@ La **signature** de la fonction `new` d'un objet dépend du type d'argument que 
 |           Type          |   Signature de la fonction `new`    |
 |-------------------------|-------------------------------------|
 |`A_GIMME`                | `static void* my_obj_new(t_symbol* name, int ac, t_atom* av)`|
-|`A_FLOAT` / `A_DEFFLOAT` | `static void* my_obj_new(t_symbol* name, float arg1)`|
-|`A_SYMBOL` / `A_DEFSYM`  | `static void* my_obj_new(t_symbol* name, t_symbol* arg1)`|
-|`A_SYMBOL, A_FLOAT`      | `static void* my_obj_new(t_symbol* name, t_symbol* arg1, float arg2)`|
+|`A_FLOAT` / `A_DEFFLOAT` | `static void* my_obj_new(float arg1)`|
+|`A_SYMBOL` / `A_DEFSYM`  | `static void* my_obj_new(t_symbol* arg1)`|
+|`A_SYMBOL, A_FLOAT`      | `static void* my_obj_new(t_symbol* arg1, float arg2)`|
 |...                      | ....                                |
 
 ## Création d'inlet/outlet

@@ -10,6 +10,7 @@
 - [DSP](#dsp)
  - [fonction prepare](#fonction-dsp_prepare)
  - [fonction perform](#fonction-dsp_perform)
+- [Utilisation d'une Clock](#utilisation-dune-clock)
 
 ## inclusion de headers
 Le code source d'un objet PureData commence par inclure les **header** dont on a besoin dans le programme : 
@@ -271,7 +272,7 @@ L'initialisation de la Clock se fait généralement au sein de la [fonction new]
 x->m_clock  = clock_new(x, (t_method)clocker_tick);
 ```
 
-L'appel de la méthode `clock_delay` permet de planifier une nouvelle execution de la méthode passée à la création de la clock (ici `clocker_tick`) après un certain interval de temps spécifié en millisecondes.
+L'appel de la méthode `clock_delay` permet de planifier une nouvelle execution de la méthode passée à la création de la clock (ici `clocker_tick`) après un interval de temps spécifié en millisecondes.
 
 ```C++
 clock_delay(x->m_clock, 1000.);

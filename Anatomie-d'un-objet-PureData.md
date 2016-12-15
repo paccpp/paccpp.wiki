@@ -246,3 +246,39 @@ static t_int* pa_starter_tilde_perform(t_int* w)
     return (w+6); // on retourne le pointeur qui suit celui correspondant au dernier paramètre.
 }
 ```
+
+## Utilisation d'une Clock
+
+Une clock permet de planifier l'execution future d'une fonction.
+
+Ajouter un pointeur de `clock_t` dans la structure de l'objet :
+
+```C++
+typedef struct _clocker
+{
+    [...]
+
+    t_clock*    m_clock;
+
+    [...]
+} t_clocker;
+```
+
+L'initialisation de la Clock se fait généralement au sein de la [fonction new](#fonction-new):
+
+```C++
+// passage de l'adresse de la fonction à appeler en paramètre
+x->m_clock  = clock_new(x, (t_method)clocker_tick);
+```
+
+L'appel de la méthode `clock_delay` permet de planifier une nouvelle execution de la méthode passée à la création de la clock (ici `clocker_tick`) après un certain interval de temps spécifié en millisecondes.
+
+```C++
+clock_delay(x->m_clock, 1000.);
+```
+
+Quand la Clock n'est plus utilisée on la libère, généralement dans la [fonction free](#fonction-free):
+
+```C++
+clock_free(x->m_clock);
+```

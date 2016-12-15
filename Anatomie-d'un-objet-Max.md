@@ -10,6 +10,7 @@
 - [DSP](#dsp)
  - [fonction prepare](#fonction-dsp_prepare)
  - [fonction perform](#fonction-dsp_perform)
+- [Utilisation d'une Clock](#utilisation-dune-clock)
 
 ## inclusion de headers
 Le code source d'un objet Max commence par inclure les **header** dont on a besoin dans le programme :
@@ -254,4 +255,40 @@ void pa_starter_tilde_perform64(t_pa_starter_tilde* x, t_object* dsp64,
         *out++ = *in1++ + *in2++;
     }
 }
+```
+
+## Utilisation d'une Clock
+
+Une clock permet de planifier l'execution future d'une fonction.
+
+Ajouter un pointeur de `clock_t` dans la structure de l'objet :
+
+```C++
+struct t_clocker
+{
+    [...]
+
+    t_clock*    m_clock;
+
+    [...]
+};
+```
+
+L'initialisation de la Clock se fait généralement au sein de la [fonction new](#fonction-new):
+
+```C++
+// passage de l'adresse de la fonction à appeler en paramètre
+x->m_clock  = clock_new(x, (method)clocker_tick);
+```
+
+L'appel de la méthode `clock_fdelay` permet de planifier une nouvelle execution de la méthode passée à la création de la clock (ici `clocker_tick`) après un certain interval de temps spécifié en millisecondes.
+
+```C++
+clock_fdelay(x->m_clock, 1000.);
+```
+
+Quand la Clock n'est plus utilisée on la libère, généralement dans la [fonction free](#fonction-free):
+
+```C++
+freeobject(x->m_clock);
 ```

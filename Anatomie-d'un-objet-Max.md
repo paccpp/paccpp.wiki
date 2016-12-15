@@ -1,6 +1,15 @@
 ## Sommaire
 
 - [inclusion de headers](#inclusion-de-headers)
+- [données membres](#donn%C3%A9es-membres-dun-objet)
+- [fonction main](#fonction-ext_main)
+- [fonction new](#fonction-new)
+- [Création d'inlet/outlet](#cr%C3%A9ation-dinletoutlet)
+- [Récupération des arguments passés à un objet](#r%C3%A9cup%C3%A9ration-des-arguments-pass%C3%A9s-%C3%A0-un-objet)
+- [fonction free](#fonction-free)
+- [DSP](#dsp)
+ - [fonction prepare](#fonction-dsp_prepare)
+ - [fonction perform](#fonction-dsp_perform)
 
 ## inclusion de headers
 Le code source d'un objet Max commence par inclure les **header** dont on a besoin dans le programme :

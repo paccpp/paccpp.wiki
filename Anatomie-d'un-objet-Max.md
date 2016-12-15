@@ -1,3 +1,7 @@
+## Sommaire
+
+- [inclusion de headers](#inclusion-de-headers)
+
 ## inclusion de headers
 Le code source d'un objet Max commence par inclure les **header** dont on a besoin dans le programme :
 ```C
